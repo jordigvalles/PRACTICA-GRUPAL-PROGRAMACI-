@@ -1,11 +1,8 @@
-package model;
+package paquets;
 
 /**
  * Representa un pacient de l'especialitat de Cardiologia.
  * Emmagatzema els minuts transcorreguts des de l'inici dels símptomes.
- *
- * @author Alumne Programació
- * @version 1.0
  */
 public class PacientCardiologia extends Pacient {
 
@@ -14,7 +11,15 @@ public class PacientCardiologia extends Pacient {
 
     private int minutsSimptomes;
 
-    /* Constructor d'un pacient de cardiologia.*/
+    /**
+     * Constructor d'un pacient de cardiologia.
+     *
+     * @param codi Codi identificador únic del pacient.
+     * @param nom Nom del pacient.
+     * @param edat Edat del pacient en anys.
+     * @param teAlergia Indica si el pacient té al·lèrgia a algun medicament.
+     * @param minutsSimptomes Minuts transcorreguts des de l'inici dels símptomes.
+     */
     public PacientCardiologia(String codi, String nom, int edat, boolean teAlergia, int minutsSimptomes) {
         super(codi, nom, edat, teAlergia);
         this.minutsSimptomes = minutsSimptomes;
@@ -38,16 +43,39 @@ public class PacientCardiologia extends Pacient {
         this.minutsSimptomes = minutsSimptomes;
     }
 
-    /*Calcula el grau d'urgència sumant al grau base 0.1 punts per cada bloc complet de 5 minuts des de l'inici dels símptomes, acotat al rang [0..5]. */
+    /**
+     * Calcula i assigna el grau d'urgència sumant al grau base {@code 0.1} punts per cada
+     * bloc complet de 5 minuts des de l'inici dels símptomes, acotat al rang {@code [0.0 .. 5.0]}.
+     *
+     * @return Grau d'urgència calculat i assignat al pacient de cardiologia.
+     */
     @Override
-    public void calcularGrauUrgencia() {
+    public double calcularGrauUrgencia() {
         super.calcularGrauUrgencia();
         int blocsDeCincMinuts = Math.max(0, minutsSimptomes) / INTERVAL_MINUTS;
         grauUrgencia = grauUrgencia + (blocsDeCincMinuts * BONUS_PER_INTERVAL);
         grauUrgencia = Math.min(GRAU_MAXIM, Math.max(GRAU_MINIM, grauUrgencia));
+        return grauUrgencia;
     }
 
-    /*Retorna una representació textual completa del pacient de cardiologia. */
+    /**
+     * Crea i retorna una còpia del pacient de cardiologia.
+     *
+     * @return Nova instància de {@code PacientCardiologia} amb les mateixes dades.
+     */
+    @Override
+    public Pacient copia() {
+        PacientCardiologia copia = new PacientCardiologia(
+                getCodi(), getNom(), getEdat(), isTeAlergia(), minutsSimptomes);
+        copia.grauUrgencia = this.grauUrgencia;
+        return copia;
+    }
+
+    /**
+     * Retorna una representació textual completa del pacient de cardiologia.
+     *
+     * @return Cadena de text amb totes les dades del pacient de cardiologia.
+     */
     @Override
     public String toString() {
         return "[Cardiologia] " + super.toString()

@@ -12,12 +12,14 @@ import model.PacientTraumatologia;
 /**
  * Classe principal de l'aplicació de gestió de la sala d'espera d'urgències.
  * S'encarrega exclusivament de la interacció amb l'usuari (entrada per teclat i sortida per pantalla)
- * i delega tota la lògica de dades a {LlistaPacients} i a la jerarquia de {Pacient}.
+ * i delega tota la lògica de dades a {@link LlistaPacients} i a la jerarquia de {@link Pacient}.
  */
 public class AplicacioUrgencies {
 
     /**
      * Punt d'entrada de l'aplicació. Mostra el menú principal i gestiona les opcions escollides.
+     *
+     * @param args Arguments de la línia de comandes (no utilitzats).
      */
     public static void main(String[] args) {
         Scanner teclat = new Scanner(System.in);
@@ -89,6 +91,9 @@ public class AplicacioUrgencies {
     /**
      * Funcionalitat 1: Recull per teclat les dades d'un nou pacient que arriba al mostrador
      * i l'afegeix a la sala d'espera si hi ha capacitat disponible.
+     *
+     * @param teclat Objecte {@code Scanner} per llegir l'entrada de l'usuari.
+     * @param salaEspera Llista de pacients que representa la sala d'espera d'urgències.
      */
     private static void afegirNouPacient(Scanner teclat, LlistaPacients salaEspera) {
         System.out.println("\n--- ALTA DE NOU PACIENT ---");
@@ -162,6 +167,9 @@ public class AplicacioUrgencies {
     /**
      * Funcionalitat 2: Demana el codi identificador d'un pacient present a la sala d'espera,
      * calcula el seu grau d'urgència segons la seva edat i especialitat, i li assigna.
+     *
+     * @param teclat Objecte {@code Scanner} per llegir l'entrada de l'usuari.
+     * @param salaEspera Llista de pacients que representa la sala d'espera d'urgències.
      */
     private static void assignarGrauUrgencia(Scanner teclat, LlistaPacients salaEspera) {
         System.out.println("\n--- ASSIGNAR GRAU D'URGÈNCIA (CRIBRATGE) ---");
@@ -187,6 +195,8 @@ public class AplicacioUrgencies {
 
     /**
      * Mostra per pantalla la informació de tots els pacients que hi ha actualment a la sala d'espera.
+     *
+     * @param salaEspera Llista de pacients que representa la sala d'espera d'urgències.
      */
     private static void mostrarTotsElsPacients(LlistaPacients salaEspera) {
         System.out.println("\n--- PACIENTS A LA SALA D'ESPERA ("
@@ -205,6 +215,9 @@ public class AplicacioUrgencies {
 
     /**
      * Llegeix un nombre enter des del teclat consumint el salt de línia complet.
+     *
+     * @param teclat Objecte {@code Scanner} d'on es llegeix el valor.
+     * @return Nombre enter introduït per l'usuari.
      */
     private static int llegirEnter(Scanner teclat) {
         String linia = teclat.nextLine().trim();
@@ -213,6 +226,10 @@ public class AplicacioUrgencies {
 
     /**
      * Llegeix una resposta afirmativa ('s' / 'si' / 'sí') o negativa ('n' / 'no') per teclat.
+     *
+     * @param teclat Objecte {@code Scanner} d'on es llegeix la resposta.
+     * @param missatge Text informatiu que es mostra a l'usuari abans de llegir.
+     * @return {@code true} si la resposta comença per 's', {@code false} en cas contrari.
      */
     private static boolean llegirBoolea(Scanner teclat, String missatge) {
         System.out.print(missatge);
