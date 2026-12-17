@@ -324,7 +324,9 @@ public class AplicacioUrgencies {
     }
 
     /**
-     * Mostra per pantalla la informació de tots els pacients que hi ha actualment a la sala d'espera.
+     
+        FUNCIONALITAT 7
+        * Mostra per pantalla la informació de tots els pacients que hi ha actualment a la sala d'espera.
      *
      * @param salaEspera Llista de pacients que representa la sala d'espera d'urgències.
      */
