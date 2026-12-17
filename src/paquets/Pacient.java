@@ -1,13 +1,18 @@
 package paquets;
 
 import java.util.Locale;
+import java.io.Serializable;
 
-/**
- * Classe abstracta que representa un pacient general de la sala d'espera d'urgències.
- * Conté les dades comunes a tots els pacients i defineix l'estructura base per al
- * càlcul del grau d'urgència en el moment del cribratge.
- */
-public abstract class Pacient {
+public abstract class Pacient implements Serializable {
+
+    private static final long serialVersionUID = 1L; 
+
+    // ... el resto de atributos y métodos de Pacient se quedan exactamente igual
+    /**
+     * Classe abstracta que representa un pacient general de la sala d'espera d'urgències.
+    * Conté les dades comunes a tots els pacients i defineix l'estructura base per al
+    * càlcul del grau d'urgència en el moment del cribratge.
+    */
 
     /** Valor sentinella que indica que el pacient encara no ha passat pel cribratge. */
     public static final double GRAU_NO_ASSIGNAT = -1.0;

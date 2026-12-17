@@ -1,13 +1,14 @@
 package aplicacio;
 
+import java.io.IOException;
 import java.util.Locale;
 import java.util.Scanner;
-import model.LlistaPacients;
-import model.Pacient;
-import model.PacientAltres;
-import model.PacientCardiologia;
-import model.PacientGinecologia;
-import model.PacientTraumatologia;
+import paquets.Pacient;
+import paquets.PacientAltres;
+import paquets.PacientCardiologia;
+import paquets.PacientGinecologia;
+import paquets.PacientTraumatologia;
+import paquets.LlistaPacients;
 
 /**
  * Classe principal de l'aplicació de gestió de la sala d'espera d'urgències.
@@ -39,22 +40,22 @@ public class AplicacioUrgencies {
                     assignarGrauUrgencia(teclat, salaEspera);
                     break;
                 case 3:
-                    System.out.println("Funcionalitat 3 (Incrementar grau d'urgència) pendent d'implementar.");
+                    incrementarGrauUrgenciaTots(teclat, salaEspera);
                     break;
                 case 4:
-                    System.out.println("Funcionalitat 4 (Treure pacient més urgent) pendent d'implementar.");
+                    treurePacientMesUrgent(salaEspera);
                     break;
                 case 5:
-                    System.out.println("Funcionalitat 5 (Fitxer serialitzat) pendent d'implementar.");
+                    gestionarFitxerSerialitzat(teclat, salaEspera);
                     break;
                 case 6:
-                    System.out.println("Funcionalitat 6 (Carregar des de fitxer de text) pendent d'implementar.");
+                    carregarFitxerText(teclat, salaEspera);
                     break;
                 case 7:
                     mostrarTotsElsPacients(salaEspera);
                     break;
                 case 8:
-                    System.out.println("Funcionalitat 8 (Consultes) pendent d'implementar.");
+                    menuConsultes(teclat, salaEspera);
                     break;
                 case 0:
                     System.out.println("Sortint de l'aplicació de gestió d'urgències...");
@@ -191,6 +192,135 @@ public class AplicacioUrgencies {
             System.out.printf(Locale.US, "Grau d'urgència assignat correctament al pacient %s (%s): %.2f%n",
                     p.getNom(), p.getCodi(), grauAssignat);
         }
+    }
+
+    // 3. AÑADIR ESTOS MÉTODOS EN AplicacioUrgencies.java:
+
+    /**
+     * Funcionalitat 3: Demana un increment de punts i l'aplica a tots els pacients cribrats.
+     */
+    private static void incrementarGrauUrgenciaTots(Scanner teclat, LlistaPacients salaEspera) {
+        System.out.println("\n--- INCREMENTAR GRAU D'URGÈNCIA A TOTS ELS PACIENTS ---");
+
+        if (salaEspera.esBuida()) {
+            System.out.println("La sala d'espera és buida.");
+            return;
+        }
+
+        System.out.print("Introdueix els punts d'urgència a incrementar: ");
+        double punts = llegirReal(teclat);
+
+        if (punts <= 0) {
+            System.out.println("Error: L'increment ha de ser un valor positiu.");
+            return;
+        }
+
+        salaEspera.incrementarGrauUrgenciaTots(punts);
+        System.out.printf(Locale.US,
+                "S'ha incrementat en %.2f punts el grau d'urgència dels pacients cribrats.%n", punts);
+    }
+
+    /**
+     * Funcionalitat 4: Extreu i mostra el pacient cribrat amb més urgència de la sala d'espera.
+     */
+    private static void treurePacientMesUrgent(LlistaPacients salaEspera) {
+        System.out.println("\n--- ATENDRE PACIENT MÉS URGENT ---");
+
+        if (salaEspera.esBuida()) {
+            System.out.println("La sala d'espera és buida.");
+            return;
+        }
+
+        Pacient ates = salaEspera.treurePacientMesUrgent();
+
+        if (ates == null) {
+            System.out.println("No hi ha cap pacient amb grau d'urgència assignat (pendent de cribratge).");
+        } else {
+            System.out.println("Pacient cridat a consulta:");
+            System.out.println("  " + ates.toString());
+        }
+    }
+
+    /**
+     * Funcionalitat 5: Submenú per guardar o carregar la llista de pacients en format serialitzat.
+     */
+    private static void gestionarFitxerSerialitzat(Scanner teclat, LlistaPacients salaEspera) {
+        System.out.println("\n--- FITXER SERIALITZAT ---");
+        System.out.println("1. Guardar pacients al fitxer");
+        System.out.println("2. Carregar pacients des del fitxer");
+        System.out.print("Escull una opció (1-2): ");
+        int subOpcio = llegirEnter(teclat);
+
+        System.out.print("Nom del fitxer (ex. urgencies.dat): ");
+        String nomFitxer = teclat.nextLine().trim();
+
+        try {
+            if (subOpcio == 1) {
+                salaEspera.guardarFitxerSerialitzat(nomFitxer);
+                System.out.println("Pacients guardats correctament a '" + nomFitxer + "'.");
+            } else if (subOpcio == 2) {
+                salaEspera.carregarFitxerSerialitzat(nomFitxer);
+                System.out.println("Pacients carregats correctament des de '" + nomFitxer
+                        + "' (" + salaEspera.getNumPacients() + " pacients).");
+            } else {
+                System.out.println("Opció no vàlida.");
+            }
+        } catch (IOException e) {
+            System.out.println("Error d'entrada/sortida amb el fitxer: " + e.getMessage());
+        } catch (ClassNotFoundException e) {
+            System.out.println("Error: Format de dades incompatible al fitxer.");
+        }
+    }
+
+    /**
+     * Funcionalitat 6: Carrega nous pacients a la sala d'espera des d'un fitxer de text.
+     */
+    private static void carregarFitxerText(Scanner teclat, LlistaPacients salaEspera) {
+        System.out.println("\n--- CARREGAR PACIENTS DES DE FITXER DE TEXT ---");
+        System.out.print("Nom del fitxer de text (ex. pacients.txt): ");
+        String nomFitxer = teclat.nextLine().trim();
+
+        try {
+            int afegits = salaEspera.carregarDesDeFitxerText(nomFitxer);
+            System.out.println("S'han carregat " + afegits + " pacients nous a la sala d'espera.");
+        } catch (IOException e) {
+            System.out.println("Error en llegir el fitxer de text: " + e.getMessage());
+        } catch (NumberFormatException e) {
+            System.out.println("Error de format numèric dins del fitxer de text: " + e.getMessage());
+        }
+    }
+
+    /**
+     * Funcionalitat 8: Mostra el submenú de consultes estadístiques sobre la sala d'espera.
+     */
+    private static void menuConsultes(Scanner teclat, LlistaPacients salaEspera) {
+        System.out.println("\n--- CONSULTES DE LA SALA D'ESPERA ---");
+        System.out.println("1. Nombre de pacients amb al·lèrgia a algun medicament");
+        System.out.println("2. Nombre de pacients de ginecologia amb diabetis gestacional");
+        System.out.print("Escull una consulta (1-2): ");
+        int opcioConsulta = llegirEnter(teclat);
+
+        switch (opcioConsulta) {
+            case 1:
+                int ambAlergies = salaEspera.comptarPacientsAmbAlergies();
+                System.out.println("Total de pacients amb al·lèrgies: " + ambAlergies);
+                break;
+            case 2:
+                int ambDiabetis = salaEspera.comptarDonesDiabetisGestacional();
+                System.out.println("Total de pacients de ginecologia amb diabetis gestacional: " + ambDiabetis);
+                break;
+            default:
+                System.out.println("Opció de consulta no vàlida.");
+                break;
+        }
+    }
+
+    /**
+     * Llegeix un nombre real des del teclat acceptant tant punt com coma decimal.
+     */
+    private static double llegirReal(Scanner teclat) {
+        String linia = teclat.nextLine().trim().replace(',', '.');
+        return Double.parseDouble(linia);
     }
 
     /**

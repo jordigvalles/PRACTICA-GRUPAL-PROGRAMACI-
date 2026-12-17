@@ -1,4 +1,4 @@
-ackage model;
+package paquets;
 
 /**
  * Representa un pacient de la categoria Altres (no inclòs a cardiologia, traumatologia ni ginecologia).

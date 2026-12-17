@@ -41,7 +41,7 @@ public class GestorFitxers {
             return;
         }
         try (PrintWriter sortida = new PrintWriter(new BufferedWriter(new FileWriter(nomFitxer, true)))) {
-            sortida.println(pacient.toString());
+            sortida.println(pacient.toString()); // ELIMUNAR PRINT WRITER
         }
     }
 
@@ -186,6 +186,6 @@ public class GestorFitxers {
         if (v.equals("false") || v.equals("no") || v.equals("n") || v.equals("0")) {
             return false;
         }
-        throw new FormatFitxerException("Línia " + numLinia + ": valor booleà no vàlid '" + valor + "'.");
+        throw new FormatFitxerException("Línia " + numLinia + ": valor booleà no vàlid " + valor + "'.");
     }
 }
